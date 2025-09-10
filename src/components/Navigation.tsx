@@ -12,7 +12,12 @@ const Navigation = () => {
 		{href: '/blog', label: 'Blog (SSG)'},
 		{href: '/users', label: 'Users (SSR)'},
 		{href: '/products', label: 'Products'},
+		{href: '/news', label: 'News (ISR)'},
+		{href: '/data-fetching', label: 'Data Fetching'},
 		{href: '/api-demo', label: 'API Demo'},
+		{href: '/dashboard', label: 'Dashboard'},
+		{href: '/deployment', label: 'Deployment'},
+		{href: '/advanced', label: 'Advanced'},
 	];
 
 	return (

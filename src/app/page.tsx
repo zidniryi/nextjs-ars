@@ -77,11 +77,47 @@ export default function Home() {
           <div className="code-example mb-4">
             /api/route.ts
           </div>
-          <Link
-            href="/api-demo"
+          <Link 
+            href="/api-demo" 
             className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors"
           >
             View API Demo
+          </Link>
+        </div>
+
+        {/* ISR */}
+        <div className="learning-card">
+          <span className="concept-badge">Incremental Static Regeneration</span>
+          <h2 className="text-2xl font-semibold mb-3">ISR Pages</h2>
+          <p className="text-gray-600 mb-4">
+            Static pages that can be updated incrementally without rebuilding the entire site. Best of both worlds!
+          </p>
+          <div className="code-example mb-4">
+            export const revalidate = 60
+          </div>
+          <Link 
+            href="/news" 
+            className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors"
+          >
+            View ISR Example
+          </Link>
+        </div>
+
+        {/* Middleware */}
+        <div className="learning-card">
+          <span className="concept-badge">Middleware</span>
+          <h2 className="text-2xl font-semibold mb-3">Middleware</h2>
+          <p className="text-gray-600 mb-4">
+            Run code before a request is completed. Perfect for authentication, redirects, and request modification.
+          </p>
+          <div className="code-example mb-4">
+            middleware.ts
+          </div>
+          <Link 
+            href="/dashboard" 
+            className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors"
+          >
+            View Middleware Demo
           </Link>
         </div>
       </div>
@@ -89,10 +125,13 @@ export default function Home() {
       <div className="mt-12 p-6 bg-blue-50 rounded-lg border-l-4 border-blue-500">
         <h3 className="text-lg font-semibold text-blue-900 mb-2">Learning Objectives</h3>
         <ul className="text-blue-800 space-y-1">
-          <li>• Understand the difference between SSR and SSG</li>
+          <li>• Understand the difference between SSR, SSG, and ISR</li>
           <li>• Learn Next.js file-based routing system</li>
           <li>• Implement dynamic routes with parameters</li>
           <li>• Create API routes for backend functionality</li>
+          <li>• Use middleware for authentication and routing</li>
+          <li>• Implement advanced data fetching patterns</li>
+          <li>• Deploy applications to production</li>
           <li>• Explore Next.js built-in optimizations</li>
         </ul>
       </div>
