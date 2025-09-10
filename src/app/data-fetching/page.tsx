@@ -68,7 +68,7 @@ export default function DataFetchingDemo() {
                 SWR provides automatic caching, revalidation, and error handling.
               </p>
               <div className="code-example text-xs">
-                useSWR(&apos;/api/posts&apos;, fetcher, {`{ refreshInterval: 30000 }`})
+                <pre><code>{`useSWR('/api/posts', fetcher, { refreshInterval: 30000 })`}</code></pre>
               </div>
             </div>
 
@@ -113,7 +113,7 @@ export default function DataFetchingDemo() {
                 Traditional approach with manual state management.
               </p>
               <div className="code-example text-xs">
-                useEffect(() =&gt; {`{ fetchData() }`}, [])
+                <pre><code>{`useEffect(() => { fetchData() }, [])`}</code></pre>
               </div>
             </div>
 

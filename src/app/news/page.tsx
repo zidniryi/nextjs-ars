@@ -80,9 +80,9 @@ export default function News() {
 					</p>
 
 					<div className="code-example mb-4">
-            // This page uses ISR with revalidate: 60 (60 seconds)<br />
-            // Content is cached but can be updated in the background<br />
-            // Perfect for content that changes occasionally
+						<pre><code>{`// This page uses ISR with revalidate: 60 (60 seconds)
+// Content is cached but can be updated in the background
+// Perfect for content that changes occasionally`}</code></pre>
 					</div>
 
 					<div className="bg-green-50 p-4 rounded-lg border border-green-200 mb-4">
@@ -170,7 +170,7 @@ export default function News() {
 				<div className="mt-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
 					<h3 className="font-semibold text-purple-800 mb-2">ISR Configuration:</h3>
 					<div className="code-example text-sm">
-						<pre>{`// In your page component
+						<pre><code>{`// In your page component
 export const revalidate = 60; // Revalidate every 60 seconds
 
 // Or in getStaticProps (Pages Router)
@@ -179,7 +179,7 @@ export async function getStaticProps() {
     props: { data },
     revalidate: 60 // Revalidate every 60 seconds
   };
-}`}</pre>
+}`}</code></pre>
 					</div>
 				</div>
 			</div>
@@ -189,4 +189,3 @@ export async function getStaticProps() {
 
 // ISR Configuration - revalidate every 60 seconds
 export const revalidate = 60;
-

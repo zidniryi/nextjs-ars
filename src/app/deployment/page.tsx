@@ -159,7 +159,7 @@ export default function DeploymentGuide() {
           <div className="bg-white border border-gray-200 rounded-lg p-6">
             <h3 className="font-semibold mb-3">GitHub Actions Workflow</h3>
             <div className="code-example text-sm">
-              <pre>{`name: Deploy to Vercel
+              <pre><code>{`name: Deploy to Vercel
 
 on:
   push:
@@ -185,7 +185,7 @@ jobs:
     - uses: amondnet/vercel-action@v25
       with:
         vercel-token: YOUR_VERCEL_TOKEN
-        vercel-args: '--prod'`}</pre>
+        vercel-args: '--prod'`}</code></pre>
             </div>
           </div>
         </div>

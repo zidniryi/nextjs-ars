@@ -34,5 +34,34 @@ body {
 }
 
 .code-example {
-  @apply bg-gray-100 p-4 rounded-md font-mono text-sm overflow-x-auto;
+  @apply bg-gray-900 text-green-400 p-4 rounded-md font-mono text-sm overflow-x-auto border border-gray-700;
+}
+
+.code-example pre {
+  @apply text-green-400;
+}
+
+.code-example code {
+  @apply text-green-400;
+}
+
+/* Syntax highlighting for code examples */
+.code-example .comment {
+  @apply text-gray-500 italic;
+}
+
+.code-example .keyword {
+  @apply text-blue-400 font-semibold;
+}
+
+.code-example .string {
+  @apply text-yellow-400;
+}
+
+.code-example .number {
+  @apply text-purple-400;
+}
+
+.code-example .function {
+  @apply text-cyan-400;
 }

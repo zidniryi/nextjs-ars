@@ -21,7 +21,7 @@ export default function Home() {
             Pages that are rendered on the server for each request. Perfect for dynamic content that changes frequently.
           </p>
           <div className="code-example mb-4">
-            getServerSideProps()
+            <pre><code>{`getServerSideProps()`}</code></pre>
           </div>
           <Link
             href="/users"
@@ -39,7 +39,7 @@ export default function Home() {
             Pages that are pre-rendered at build time. Excellent for content that doesn't change often.
           </p>
           <div className="code-example mb-4">
-            getStaticProps()
+            <pre><code>{`getStaticProps()`}</code></pre>
           </div>
           <Link
             href="/blog"
@@ -57,7 +57,7 @@ export default function Home() {
             Routes that can handle dynamic parameters using square brackets in file names.
           </p>
           <div className="code-example mb-4">
-            [id].tsx, [...slug].tsx
+            <pre><code>{`[id].tsx, [...slug].tsx`}</code></pre>
           </div>
           <Link
             href="/products"
@@ -75,10 +75,10 @@ export default function Home() {
             Server-side API endpoints built into Next.js. Perfect for handling form submissions, database operations, and more.
           </p>
           <div className="code-example mb-4">
-            /api/route.ts
+            <pre><code>{`/api/route.ts`}</code></pre>
           </div>
-          <Link 
-            href="/api-demo" 
+          <Link
+            href="/api-demo"
             className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors"
           >
             View API Demo
@@ -93,10 +93,10 @@ export default function Home() {
             Static pages that can be updated incrementally without rebuilding the entire site. Best of both worlds!
           </p>
           <div className="code-example mb-4">
-            export const revalidate = 60
+            <pre><code>{`export const revalidate = 60`}</code></pre>
           </div>
-          <Link 
-            href="/news" 
+          <Link
+            href="/news"
             className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors"
           >
             View ISR Example
@@ -111,10 +111,10 @@ export default function Home() {
             Run code before a request is completed. Perfect for authentication, redirects, and request modification.
           </p>
           <div className="code-example mb-4">
-            middleware.ts
+            <pre><code>{`middleware.ts`}</code></pre>
           </div>
-          <Link 
-            href="/dashboard" 
+          <Link
+            href="/dashboard"
             className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors"
           >
             View Middleware Demo
