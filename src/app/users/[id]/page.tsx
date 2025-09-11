@@ -1,83 +1,49 @@
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
+import Avatar from '@/components/Avatar';
 
-// Mock API function - simulates fetching user data from a database
-async function getUser(id: string) {
-	// Simulate API delay
-	await new Promise(resolve => setTimeout(resolve, 100));
-
-	const users = {
-		"1": {
-			id: 1,
-			name: "John Doe",
-			email: "john@example.com",
-			role: "Developer",
-			department: "Engineering",
-			joinDate: "2023-01-15",
-			lastActive: new Date().toISOString(),
-			avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face",
-			bio: "Full-stack developer with 5+ years of experience in React, Node.js, and cloud technologies. Passionate about building scalable web applications.",
-			skills: ["React", "Node.js", "TypeScript", "AWS", "Docker"],
-			projects: [
-				{name: "E-commerce Platform", status: "Completed", year: 2023},
-				{name: "Mobile App Backend", status: "In Progress", year: 2024},
-				{name: "Analytics Dashboard", status: "Completed", year: 2023}
-			]
-		},
-		"2": {
-			id: 2,
-			name: "Jane Smith",
-			email: "jane@example.com",
-			role: "Designer",
-			department: "Design",
-			joinDate: "2022-08-20",
-			lastActive: new Date(Date.now() - 3600000).toISOString(),
-			avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face",
-			bio: "UI/UX designer with a focus on creating intuitive and beautiful user experiences. Specializes in design systems and user research.",
-			skills: ["Figma", "Sketch", "Adobe Creative Suite", "User Research", "Prototyping"],
-			projects: [
-				{name: "Design System", status: "Completed", year: 2023},
-				{name: "Mobile App UI", status: "In Progress", year: 2024},
-				{name: "Website Redesign", status: "Completed", year: 2022}
-			]
-		},
-		"3": {
-			id: 3,
-			name: "Mike Johnson",
-			email: "mike@example.com",
-			role: "Product Manager",
-			department: "Product",
-			joinDate: "2021-03-10",
-			lastActive: new Date(Date.now() - 7200000).toISOString(),
-			avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face",
-			bio: "Product manager with expertise in agile methodologies and data-driven decision making. Leads cross-functional teams to deliver exceptional products.",
-			skills: ["Product Strategy", "Agile", "Data Analysis", "Stakeholder Management", "User Stories"],
-			projects: [
-				{name: "Feature Launch", status: "Completed", year: 2023},
-				{name: "Market Research", status: "In Progress", year: 2024},
-				{name: "Product Roadmap", status: "Completed", year: 2023}
-			]
-		},
-		"4": {
-			id: 4,
-			name: "Sarah Wilson",
-			email: "sarah@example.com",
-			role: "Marketing Manager",
-			department: "Marketing",
-			joinDate: "2022-11-05",
-			lastActive: new Date(Date.now() - 1800000).toISOString(),
-			avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face",
-			bio: "Marketing manager specializing in digital marketing, content strategy, and brand development. Experienced in driving growth through data-driven campaigns.",
-			skills: ["Digital Marketing", "Content Strategy", "SEO", "Analytics", "Brand Management"],
-			projects: [
-				{name: "Brand Campaign", status: "Completed", year: 2023},
-				{name: "SEO Optimization", status: "In Progress", year: 2024},
-				{name: "Content Strategy", status: "Completed", year: 2023}
-			]
-		}
+// Interface for JSONPlaceholder user data
+interface JsonPlaceholderUser {
+	id: number;
+	name: string;
+	username: string;
+	email: string;
+	address: {
+		street: string;
+		suite: string;
+		city: string;
+		zipcode: string;
+		geo: {
+			lat: string;
+			lng: string;
+		};
 	};
+	phone: string;
+	website: string;
+	company: {
+		name: string;
+		catchPhrase: string;
+		bs: string;
+	};
+}
 
-	return users[id as keyof typeof users] || null;
+// Fetch user data from JSONPlaceholder API
+async function getUser(id: string): Promise<JsonPlaceholderUser | null> {
+	try {
+		const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
+			next: {revalidate: 3600} // Cache for 1 hour
+		});
+
+		if (!response.ok) {
+			return null;
+		}
+
+		const user = await response.json();
+		return user;
+	} catch (error) {
+		console.error('Error fetching user:', error);
+		return null;
+	}
 }
 
 interface PageProps {
@@ -98,7 +64,7 @@ export default async function UserProfile({params}: PageProps) {
 	return (
 		<div className="max-w-4xl mx-auto">
 			<div className="learning-card">
-				<span className="concept-badge">Dynamic Routes + SSR</span>
+				<span className="concept-badge">Dynamic Routes + SSR + API Integration</span>
 
 				<div className="mb-6">
 					<Link
@@ -110,66 +76,78 @@ export default async function UserProfile({params}: PageProps) {
 				</div>
 
 				<div className="flex items-start space-x-6 mb-8">
-					<img
-						src={user.avatar}
-						alt={user.name}
+					<Avatar
+						src=""
+						name={user.name}
+						width={96}
+						height={96}
 						className="w-24 h-24 rounded-full"
 					/>
 					<div className="flex-1">
 						<h1 className="text-3xl font-bold text-gray-900 mb-2">{user.name}</h1>
-						<p className="text-xl text-gray-600 mb-2">{user.role}</p>
-						<p className="text-gray-500 mb-4">{user.department}</p>
+						<p className="text-xl text-gray-600 mb-2">@{user.username}</p>
+						<p className="text-gray-500 mb-4">{user.company.name}</p>
 						<div className="flex items-center text-sm text-gray-500">
-							<span>Joined: {new Date(user.joinDate).toLocaleDateString()}</span>
+							<span>ID: {user.id}</span>
 							<span className="mx-2">•</span>
-							<span>Last Active: {new Date(user.lastActive).toLocaleString()}</span>
+							<span>Website: {user.website}</span>
 						</div>
 					</div>
 				</div>
 
 				<div className="grid md:grid-cols-2 gap-8">
 					<div>
-						<h2 className="text-xl font-semibold mb-4">About</h2>
-						<p className="text-gray-700 mb-6">{user.bio}</p>
+						<h2 className="text-xl font-semibold mb-4">Company Information</h2>
+						<div className="space-y-3 mb-6">
+							<div className="p-4 bg-gray-50 rounded-lg">
+								<h3 className="font-medium text-gray-900 mb-2">{user.company.name}</h3>
+								<p className="text-gray-700 text-sm mb-2">{user.company.catchPhrase}</p>
+								<p className="text-gray-600 text-sm">{user.company.bs}</p>
+							</div>
+						</div>
 
-						<h2 className="text-xl font-semibold mb-4">Skills</h2>
-						<div className="flex flex-wrap gap-2">
-							{user.skills.map((skill) => (
-								<span
-									key={skill}
-									className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
-								>
-									{skill}
-								</span>
-							))}
+						<h2 className="text-xl font-semibold mb-4">Address</h2>
+						<div className="p-4 bg-gray-50 rounded-lg">
+							<p className="text-gray-700">
+								{user.address.street}, {user.address.suite}<br />
+								{user.address.city}, {user.address.zipcode}
+							</p>
+							<p className="text-gray-600 text-sm mt-2">
+								Coordinates: {user.address.geo.lat}, {user.address.geo.lng}
+							</p>
 						</div>
 					</div>
 
 					<div>
-						<h2 className="text-xl font-semibold mb-4">Recent Projects</h2>
+						<h2 className="text-xl font-semibold mb-4">Contact Details</h2>
 						<div className="space-y-3">
-							{user.projects.map((project, index) => (
-								<div key={index} className="border border-gray-200 rounded-lg p-4">
-									<div className="flex justify-between items-start mb-2">
-										<h3 className="font-medium text-gray-900">{project.name}</h3>
-										<span className={`px-2 py-1 rounded text-xs ${project.status === 'Completed'
-											? 'bg-green-100 text-green-800'
-											: 'bg-yellow-100 text-yellow-800'
-											}`}>
-											{project.status}
-										</span>
-									</div>
-									<p className="text-sm text-gray-600">{project.year}</p>
-								</div>
-							))}
+							<div className="border border-gray-200 rounded-lg p-4">
+								<h3 className="font-medium text-gray-900 mb-2">Email</h3>
+								<p className="text-gray-700">{user.email}</p>
+							</div>
+							<div className="border border-gray-200 rounded-lg p-4">
+								<h3 className="font-medium text-gray-900 mb-2">Phone</h3>
+								<p className="text-gray-700">{user.phone}</p>
+							</div>
+							<div className="border border-gray-200 rounded-lg p-4">
+								<h3 className="font-medium text-gray-900 mb-2">Website</h3>
+								<a
+									href={`https://${user.website}`}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="text-blue-600 hover:text-blue-800"
+								>
+									{user.website}
+								</a>
+							</div>
 						</div>
 					</div>
 				</div>
 
 				<div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
-					<h3 className="font-semibold text-blue-800 mb-2">Contact Information</h3>
+					<h3 className="font-semibold text-blue-800 mb-2">API Information</h3>
 					<p className="text-blue-700">
-						<strong>Email:</strong> {user.email}
+						<strong>Data Source:</strong> JSONPlaceholder API (https://jsonplaceholder.typicode.com/users/{id})
 					</p>
 				</div>
 
@@ -178,7 +156,7 @@ export default async function UserProfile({params}: PageProps) {
 						<strong>Page rendered at:</strong> {currentTime}
 					</p>
 					<p className="text-orange-700 text-sm mt-1">
-						This profile page is server-side rendered, ensuring the latest user data is always displayed.
+						This profile page fetches real data from JSONPlaceholder API and is server-side rendered with caching.
 					</p>
 				</div>
 			</div>

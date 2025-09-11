@@ -1,44 +1,12 @@
 import Link from 'next/link';
+import Avatar from '@/components/Avatar';
 
 // Mock API function - simulates fetching data from a database
 async function getUsers() {
 	// Simulate API delay
-	await new Promise(resolve => setTimeout(resolve, 100));
-
-	return [
-		{
-			id: 1,
-			name: "John Doe",
-			email: "john@example.com",
-			role: "Developer",
-			lastActive: new Date().toISOString(),
-			avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
-		},
-		{
-			id: 2,
-			name: "Jane Smith",
-			email: "jane@example.com",
-			role: "Designer",
-			lastActive: new Date(Date.now() - 3600000).toISOString(),
-			avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
-		},
-		{
-			id: 3,
-			name: "Mike Johnson",
-			email: "mike@example.com",
-			role: "Product Manager",
-			lastActive: new Date(Date.now() - 7200000).toISOString(),
-			avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
-		},
-		{
-			id: 4,
-			name: "Sarah Wilson",
-			email: "sarah@example.com",
-			role: "Marketing Manager",
-			lastActive: new Date(Date.now() - 1800000).toISOString(),
-			avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
-		}
-	];
+	const response = await fetch('https://jsonplaceholder.typicode.com/users');
+	const data = await response.json();
+	return data;
 }
 
 export default async function Users() {
@@ -86,12 +54,14 @@ export default async function Users() {
 
 				<h2 className="text-2xl font-semibold mb-6">User Directory</h2>
 				<div className="grid md:grid-cols-2 gap-6">
-					{users.map((user) => (
+					{users.map((user: any) => (
 						<div key={user.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
 							<div className="flex items-center mb-4">
-								<img
+								<Avatar
 									src={user.avatar}
 									alt={user.name}
+									width={48}
+									height={48}
 									className="w-12 h-12 rounded-full mr-4"
 								/>
 								<div>
