@@ -142,7 +142,7 @@ export default function Products() {
 										{product.category}
 									</Link>
 									<Link
-										href={`/products/category/${product.category}/${product.subcategory}`}
+										href={`/products/category/${product.category}`}
 										className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded"
 									>
 										{product.subcategory}
@@ -158,7 +158,7 @@ export default function Products() {
 					<ul className="text-yellow-700 text-sm space-y-1">
 						<li>• <Link href="/products/1" className="underline">Single product</Link> - /products/[id]</li>
 						<li>• <Link href="/products/electronics" className="underline">Category</Link> - /products/category/[category]</li>
-						<li>• <Link href="/products/electronics/audio" className="underline">Subcategory</Link> - /products/category/[category]/[subcategory]</li>
+						<li>• <Link href="/products/category/electronics" className="underline">Category</Link> - /products/category/[category]</li>
 						<li>• <Link href="/products/search/wireless/headphones" className="underline">Search</Link> - /products/search/[...terms]</li>
 					</ul>
 				</div>
