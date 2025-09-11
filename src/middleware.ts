@@ -53,7 +53,7 @@ export function middleware(request: NextRequest) {
 
 	// API rate limiting (simple example)
 	if (pathname.startsWith('/api/')) {
-		const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown';
+		const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
 		const userAgent = request.headers.get('user-agent') || 'unknown';
 
 		// Add rate limiting headers
@@ -63,12 +63,6 @@ export function middleware(request: NextRequest) {
 
 		// Log API requests
 		console.log(`[API Request] ${ip} - ${userAgent} - ${pathname}`);
-	}
-
-	// Geo-blocking example (block requests from certain countries)
-	const country = request.geo?.country;
-	if (country === 'XX') { // Replace with actual country code to block
-		return new NextResponse('Access denied from your location', {status: 403});
 	}
 
 	// A/B testing middleware
@@ -109,4 +103,3 @@ export const config = {
 		'/((?!_next/static|_next/image|favicon.ico|public/).*)',
 	],
 };
-

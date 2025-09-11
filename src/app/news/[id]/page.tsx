@@ -1,5 +1,6 @@
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 
 // Mock news data - in a real app, this would come from a news API
 const newsArticles = {
@@ -43,7 +44,7 @@ const newsArticles = {
       
       <h3>Key Benefits</h3>
       <ul>
-        <li><strong>Reduced Bundle Size:</strong> Server Components don't increase your JavaScript bundle</li>
+        <li><strong>Reduced Bundle Size:</strong> Server Components don&apos;t increase your JavaScript bundle</li>
         <li><strong>Better Performance:</strong> Faster initial page loads and improved Core Web Vitals</li>
         <li><strong>Enhanced SEO:</strong> Content is rendered on the server, making it immediately available to search engines</li>
         <li><strong>Direct Database Access:</strong> Server Components can directly access databases and APIs</li>
@@ -53,7 +54,7 @@ const newsArticles = {
       <p>Server Components are ideal for:</p>
       <ul>
         <li>Data fetching and database queries</li>
-        <li>Static content that doesn't need interactivity</li>
+        <li>Static content that doesn&apos;t need interactivity</li>
         <li>Content that benefits from server-side rendering</li>
         <li>Components that use server-only APIs</li>
       </ul>
@@ -157,7 +158,7 @@ const newsArticles = {
 		excerpt: "Learn how WebAssembly is enabling high-performance applications to run in web browsers.",
 		content: `
       <h2>What is WebAssembly?</h2>
-      <p>WebAssembly (WASM) is a binary instruction format for a stack-based virtual machine. It's designed as a portable compilation target for programming languages, enabling deployment on the web for client and server applications.</p>
+      <p>WebAssembly (WASM) is a binary instruction format for a stack-based virtual machine. It&apos;s designed as a portable compilation target for programming languages, enabling deployment on the web for client and server applications.</p>
       
       <h3>Key Advantages</h3>
       <ul>
@@ -241,10 +242,12 @@ export default async function NewsArticle({params}: PageProps) {
 						<span>{new Date(article.publishedAt).toLocaleDateString()}</span>
 					</div>
 
-					<img
+					<Image
 						src={article.image}
 						alt={article.title}
 						className="w-full h-64 object-cover rounded-lg mb-6"
+						width={600}
+						height={400}
 					/>
 				</div>
 
@@ -287,4 +290,3 @@ export async function generateStaticParams() {
 
 // ISR Configuration - revalidate every 60 seconds
 export const revalidate = 60;
-

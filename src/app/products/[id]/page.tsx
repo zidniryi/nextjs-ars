@@ -1,5 +1,6 @@
-import { notFound } from 'next/navigation';
+import {notFound} from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 
 // Mock product data
 const products = {
@@ -149,8 +150,8 @@ interface PageProps {
   }>;
 }
 
-export default async function ProductDetail({ params }: PageProps) {
-  const { id } = await params;
+export default async function ProductDetail({params}: PageProps) {
+  const {id} = await params;
   const product = products[id as keyof typeof products];
 
   if (!product) {
@@ -161,10 +162,10 @@ export default async function ProductDetail({ params }: PageProps) {
     <div className="max-w-6xl mx-auto">
       <div className="learning-card">
         <span className="concept-badge">Dynamic Route: [id]</span>
-        
+
         <div className="mb-6">
-          <Link 
-            href="/products" 
+          <Link
+            href="/products"
             className="text-orange-600 hover:text-orange-700 font-medium mb-4 inline-block"
           >
             ← Back to Products
@@ -173,18 +174,20 @@ export default async function ProductDetail({ params }: PageProps) {
 
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <img 
-              src={product.image} 
+            <Image
+              src={product.image}
               alt={product.name}
               className="w-full h-96 object-cover rounded-lg"
+              width={500}
+              height={400}
             />
           </div>
-          
+
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-4">{product.name}</h1>
             <p className="text-xl text-orange-600 font-bold mb-4">${product.price}</p>
             <p className="text-gray-600 mb-6">{product.description}</p>
-            
+
             <div className="mb-6">
               <h3 className="text-lg font-semibold mb-3">Key Features</h3>
               <ul className="space-y-2">
@@ -224,14 +227,14 @@ export default async function ProductDetail({ params }: PageProps) {
           <div>
             <h2 className="text-2xl font-semibold mb-4">Related Categories</h2>
             <div className="space-y-3">
-              <Link 
+              <Link
                 href={`/products/category/${product.category}`}
                 className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <h3 className="font-medium text-gray-900 capitalize">{product.category}</h3>
                 <p className="text-sm text-gray-600">Browse all {product.category}</p>
               </Link>
-              <Link 
+              <Link
                 href={`/products/category/${product.category}/${product.subcategory}`}
                 className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
               >
@@ -247,7 +250,7 @@ export default async function ProductDetail({ params }: PageProps) {
           <div className="text-blue-700 text-sm space-y-1">
             <p><strong>Route Pattern:</strong> /products/[id]</p>
             <p><strong>Current ID:</strong> {id}</p>
-            <p><strong>Access Method:</strong> const { id } = await params</p>
+            <p><strong>Access Method:</strong> const {id} = await params</p>
             <p><strong>Type:</strong> Single dynamic segment</p>
           </div>
         </div>

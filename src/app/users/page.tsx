@@ -27,9 +27,9 @@ export default async function Users() {
 					</p>
 
 					<div className="code-example mb-4">
-            // This page is rendered on the server for each request<br />
-            // Data is fetched fresh every time<br />
-            // Perfect for real-time or user-specific content
+						{/* This page is rendered on the server for each request */}
+						{/* Data is fetched fresh every time */}
+						{/* Perfect for real-time or user-specific content */}
 					</div>
 
 					<div className="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-4">

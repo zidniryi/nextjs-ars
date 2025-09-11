@@ -54,9 +54,9 @@ export default async function Blog() {
 					</p>
 
 					<div className="code-example mb-4">
-            // This page is statically generated at build time<br />
-            // Data fetched from: https://jsonplaceholder.typicode.com/posts<br />
-            // No server-side processing needed for each request
+						{/* This page is statically generated at build time */}
+						{/* Data fetched from: https://jsonplaceholder.typicode.com/posts */}
+						{/* No server-side processing needed for each request */}
 					</div>
 
 					<div className="bg-green-50 p-4 rounded-lg border border-green-200">
@@ -121,7 +121,7 @@ export default async function Blog() {
 						<li>• Marketing pages</li>
 						<li>• Documentation sites</li>
 						<li>• E-commerce product catalogs</li>
-						<li>• Any content that doesn't change frequently</li>
+						<li>• Any content that doesn&apos;t change frequently</li>
 					</ul>
 				</div>
 			</div>

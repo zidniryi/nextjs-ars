@@ -1,3 +1,4 @@
+import React from 'react';
 import Link from 'next/link';
 
 export default function AdvancedFeatures() {
@@ -6,7 +7,7 @@ export default function AdvancedFeatures() {
       <div className="learning-card">
         <span className="concept-badge">Advanced Next.js Features</span>
         <h1 className="text-3xl font-bold mb-6">Advanced Features Overview</h1>
-        
+
         <div className="mb-8">
           <p className="text-lg text-gray-600 mb-4">
             Explore advanced Next.js features including ISR, middleware, data fetching patterns,
@@ -30,8 +31,8 @@ export default function AdvancedFeatures() {
             <div className="code-example text-xs mb-4">
               export const revalidate = 60
             </div>
-            <Link 
-              href="/news" 
+            <Link
+              href="/news"
               className="inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors text-sm"
             >
               View ISR Demo
@@ -52,8 +53,8 @@ export default function AdvancedFeatures() {
             <div className="code-example text-xs mb-4">
               middleware.ts
             </div>
-            <Link 
-              href="/dashboard" 
+            <Link
+              href="/dashboard"
               className="inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors text-sm"
             >
               View Middleware Demo
@@ -72,10 +73,10 @@ export default function AdvancedFeatures() {
               SWR, React Query, and other data fetching patterns for optimal performance and user experience.
             </p>
             <div className="code-example text-xs mb-4">
-              useSWR('/api/data', fetcher)
+              useSWR(&apos;/api/data&apos;, fetcher)
             </div>
-            <Link 
-              href="/data-fetching" 
+            <Link
+              href="/data-fetching"
               className="inline-block bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 transition-colors text-sm"
             >
               View Data Fetching Demo
@@ -96,8 +97,8 @@ export default function AdvancedFeatures() {
             <div className="code-example text-xs mb-4">
               GET, POST, PUT, DELETE, PATCH
             </div>
-            <Link 
-              href="/api-demo" 
+            <Link
+              href="/api-demo"
               className="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors text-sm"
             >
               View API Demo
@@ -118,8 +119,8 @@ export default function AdvancedFeatures() {
             <div className="code-example text-xs mb-4">
               vercel --prod
             </div>
-            <Link 
-              href="/deployment" 
+            <Link
+              href="/deployment"
               className="inline-block bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600 transition-colors text-sm"
             >
               View Deployment Guide
@@ -140,8 +141,8 @@ export default function AdvancedFeatures() {
             <div className="code-example text-xs mb-4">
               next/image, dynamic imports
             </div>
-            <Link 
-              href="/products" 
+            <Link
+              href="/products"
               className="inline-block bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors text-sm"
             >
               View Performance Demo
@@ -152,7 +153,7 @@ export default function AdvancedFeatures() {
         {/* Learning Path */}
         <div className="mb-8">
           <h2 className="text-2xl font-semibold mb-4">Advanced Learning Path</h2>
-          
+
           <div className="bg-white border border-gray-200 rounded-lg p-6">
             <div className="space-y-4">
               <div className="flex items-start">
@@ -164,7 +165,7 @@ export default function AdvancedFeatures() {
                   <p className="text-gray-600 text-sm">Learn how to update static content without full rebuilds</p>
                 </div>
               </div>
-              
+
               <div className="flex items-start">
                 <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 mt-1">
                   <span className="text-orange-600 font-bold text-sm">2</span>
@@ -174,7 +175,7 @@ export default function AdvancedFeatures() {
                   <p className="text-gray-600 text-sm">Add authentication, redirects, and request processing</p>
                 </div>
               </div>
-              
+
               <div className="flex items-start">
                 <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 mt-1">
                   <span className="text-orange-600 font-bold text-sm">3</span>
@@ -184,7 +185,7 @@ export default function AdvancedFeatures() {
                   <p className="text-gray-600 text-sm">Use SWR and other libraries for optimal data management</p>
                 </div>
               </div>
-              
+
               <div className="flex items-start">
                 <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 mt-1">
                   <span className="text-orange-600 font-bold text-sm">4</span>
@@ -194,7 +195,7 @@ export default function AdvancedFeatures() {
                   <p className="text-gray-600 text-sm">Create full-featured API routes with proper error handling</p>
                 </div>
               </div>
-              
+
               <div className="flex items-start">
                 <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 mt-1">
                   <span className="text-orange-600 font-bold text-sm">5</span>
@@ -241,25 +242,25 @@ export default function AdvancedFeatures() {
         <div className="mt-8 p-4 bg-orange-50 rounded-lg border border-orange-200">
           <h3 className="font-semibold text-orange-800 mb-2">Quick Actions:</h3>
           <div className="flex flex-wrap gap-3">
-            <Link 
+            <Link
               href="/login"
               className="bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors text-sm"
             >
               Test Authentication
             </Link>
-            <Link 
+            <Link
               href="/admin"
               className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors text-sm"
             >
               Test Admin Access
             </Link>
-            <Link 
+            <Link
               href="/api/posts"
               className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors text-sm"
             >
               Test API Endpoints
             </Link>
-            <Link 
+            <Link
               href="/news"
               className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors text-sm"
             >
@@ -271,4 +272,3 @@ export default function AdvancedFeatures() {
     </div>
   );
 }
-

@@ -36,7 +36,7 @@ export default function Home() {
           <span className="concept-badge">Static Site Generation</span>
           <h2 className="text-2xl font-semibold mb-3">SSG Pages</h2>
           <p className="text-gray-600 mb-4">
-            Pages that are pre-rendered at build time. Excellent for content that doesn't change often.
+            Pages that are pre-rendered at build time. Excellent for content that doesn&apos;t change often.
           </p>
           <div className="code-example mb-4">
             <pre><code>{`getStaticProps()`}</code></pre>

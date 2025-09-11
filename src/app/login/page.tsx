@@ -1,9 +1,9 @@
 'use client';
 
-import {useState} from 'react';
+import {useState, Suspense} from 'react';
 import {useRouter, useSearchParams} from 'next/navigation';
 
-export default function Login() {
+function LoginForm() {
 	const [formData, setFormData] = useState({
 		email: '',
 		password: '',
@@ -124,8 +124,8 @@ export default function Login() {
 				<div className="mt-4 p-4 bg-green-50 rounded-lg border border-green-200">
 					<h3 className="font-semibold text-green-800 mb-2">Testing Steps:</h3>
 					<div className="text-green-700 text-sm space-y-1">
-						<p>1. Login with "user" role → access /dashboard</p>
-						<p>2. Login with "admin" role → access /admin</p>
+						<p>1. Login with &quot;user&quot; role → access /dashboard</p>
+						<p>2. Login with &quot;admin&quot; role → access /admin</p>
 						<p>3. Try accessing /admin with user role → redirected</p>
 						<p>4. Clear cookies → try accessing protected routes</p>
 					</div>
@@ -135,3 +135,10 @@ export default function Login() {
 	);
 }
 
+export default function Login() {
+	return (
+		<Suspense fallback={<div>Loading...</div>}>
+			<LoginForm />
+		</Suspense>
+	);
+}

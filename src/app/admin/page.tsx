@@ -4,7 +4,7 @@ import {useState, useEffect} from 'react';
 import Link from 'next/link';
 
 export default function AdminPanel() {
-	const [stats, setStats] = useState<any>(null);
+	const [stats, setStats] = useState<Record<string, number> | null>(null);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
@@ -142,4 +142,3 @@ export default function AdminPanel() {
 		</div>
 	);
 }
-

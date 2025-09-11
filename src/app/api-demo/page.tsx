@@ -7,7 +7,7 @@ export default function ApiDemo() {
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
-	const makeApiCall = async (endpoint: string, method: string = 'GET', body?: any) => {
+	const makeApiCall = async (endpoint: string, method: string = 'GET', body?: Record<string, unknown>) => {
 		setLoading(true);
 		setError(null);
 		setResponse(null);
@@ -149,7 +149,7 @@ export default function ApiDemo() {
 							<div className="bg-green-50 border border-green-200 rounded-lg p-4">
 								<h3 className="font-semibold text-green-800 mb-2">Success Response:</h3>
 								<div className="code-example">
-									<pre>{JSON.stringify(response, null, 2)}</pre>
+									<pre>{JSON.stringify(response, null, 2) || 'null'}</pre>
 								</div>
 							</div>
 						)}

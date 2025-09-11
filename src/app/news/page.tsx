@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 // Mock news data - in a real app, this would come from a news API
 const newsArticles = [
@@ -110,10 +111,12 @@ export default function News() {
 				<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 					{newsArticles.map((article) => (
 						<div key={article.id} className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
-							<img
+							<Image
 								src={article.image}
 								alt={article.title}
 								className="w-full h-48 object-cover"
+								width={400}
+								height={250}
 							/>
 							<div className="p-4">
 								<div className="flex items-center justify-between mb-2">

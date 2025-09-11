@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 // Mock product data
 const products = [
@@ -108,10 +109,12 @@ export default function Products() {
 				<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 					{products.map((product) => (
 						<div key={product.id} className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
-							<img
+							<Image
 								src={product.image}
 								alt={product.name}
 								className="w-full h-48 object-cover"
+								width={300}
+								height={200}
 							/>
 							<div className="p-4">
 								<h3 className="text-lg font-semibold text-gray-900 mb-2">

@@ -3,7 +3,7 @@
 import {useState, useEffect} from 'react';
 
 export default function DeploymentGuide() {
-  const [envVars, setEnvVars] = useState<any>(null);
+  const [envVars, setEnvVars] = useState<Record<string, string | undefined> | null>(null);
 
   useEffect(() => {
     // Show environment variables (only public ones for security)
@@ -40,7 +40,7 @@ export default function DeploymentGuide() {
                 {Object.entries(envVars).map(([key, value]) => (
                   <div key={key} className="flex items-center">
                     <span className="font-mono text-sm bg-white px-2 py-1 rounded border w-48">{key}</span>
-                    <span className="ml-4 text-sm text-gray-600">{value || 'Not set'}</span>
+                    <span className="ml-4 text-sm text-gray-600">{value ?? 'Not set'}</span>
                   </div>
                 ))}
               </div>

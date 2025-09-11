@@ -1,7 +1,7 @@
 import {NextRequest, NextResponse} from 'next/server';
 
 // Mock posts data - in a real app, this would come from a database
-let posts = [
+const posts = [
 	{
 		id: 1,
 		title: "Understanding Next.js API Routes",
@@ -200,4 +200,3 @@ export async function PATCH(request: NextRequest) {
 		);
 	}
 }
-
